@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="author" content="Évaluation Médiation Numérique">
+  <meta name="description" content="Checklist d'évaluation pour le projet Arduino - Système de feux de circulation">
+  <meta name="keywords" content="Arduino, Feux de Circulation, Évaluation, Checklist, Médiation Numérique">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
+
+  <title>Checklist d'évaluation - Projet Arduino feux tricolore 🚦</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Bibliothèque jsPDF pour génération PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0a1929 0%, #1a237e 50%, #311b92 100%);
+      min-height: 100vh;
+      background-size: 400% 400%;
+      animation: bgGradient 12s ease infinite;
+      padding: 2rem 0;
+    }
+
+    @keyframes bgGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      max-width: 1200px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding: 2rem;
+      background: rgba(13, 27, 42, 0.85);
+      backdrop-filter: blur(15px);
+      border-radius: 25px;
+      border: 2px solid rgba(0, 229, 255, 0.3);
+      box-shadow: 0 10px 40px rgba(0, 229, 255, 0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #00e5ff 0%, #9c27b0 50%, #ff006e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+
+    .header p {
+      color: #00e5ff;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .info-box {
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      border-radius: 15px;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+
+    .info-box strong {
+      color: #00e5ff;
+    }
+
+    .info-box span {
+      color: #fff;
+    }
+
+    .evaluation-section {
+      background: rgba(13, 27, 42, 0.9);
+      backdrop-filter: blur(15px);
+      border-radius: 25px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 3px solid transparent;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 229, 255, 0.3);
+      z-index: 1;
+    }
+
+    .evaluation-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #00e5ff, #9c27b0, #ff006e, #00e5ff);
+      background-size: 200% 100%;
+      animation: gradient-slide 3s linear infinite;
+    }
+
+    @keyframes gradient-slide {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 200% 0%; }
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid rgba(0, 229, 255, 0.2);
+    }
+
+    .section-title i {
+      font-size: 2rem;
+      color: #00e5ff;
+    }
+
+    .section-title h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #00e5ff;
+      margin: 0;
+    }
+
+    .section-title .badge {
+      font-size: 0.9rem;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+    }
+
+    .criteria-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .criteria-group h3 {
+      color: #1de9b6;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+      background: rgba(0, 229, 255, 0.05);
+      border: 1px solid rgba(0, 229, 255, 0.2);
+      border-radius: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .check-item:hover {
+      background: rgba(0, 229, 255, 0.1);
+      border-color: #00e5ff;
+      transform: translateX(5px);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      accent-color: #00e5ff;
+      margin-top: 2px;
+    }
+
+    .check-item label {
+      color: #e0e0e0;
+      font-size: 1rem;
+      cursor: pointer;
+      flex: 1;
+      margin: 0;
+    }
+
+    .check-item.checked {
+      background: rgba(29, 233, 182, 0.1);
+      border-color: #1de9b6;
+    }
+
+    .check-item.checked label {
+      color: #1de9b6;
+    }
+
+    /* Styles pour les listes de compétences */
+    .competences-summary {
+      background: rgba(13, 27, 42, 0.9);
+      backdrop-filter: blur(15px);
+      border-radius: 25px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 3px solid transparent;
+      box-shadow: 0 8px 25px rgba(0, 229, 255, 0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    .competences-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .competences-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .competence-box {
+      background: rgba(0, 229, 255, 0.05);
+      border: 2px solid rgba(0, 229, 255, 0.3);
+      border-radius: 15px;
+      padding: 1.5rem;
+    }
+
+    .competence-box.acquired {
+      border-color: #1de9b6;
+      background: rgba(29, 233, 182, 0.05);
+    }
+
+    .competence-box.not-acquired {
+      border-color: #ff6b6b;
+      background: rgba(255, 107, 107, 0.05);
+    }
+
+    .competence-box h3 {
+      color: #00e5ff;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .competence-box.acquired h3 {
+      color: #1de9b6;
+    }
+
+    .competence-box.not-acquired h3 {
+      color: #ff6b6b;
+    }
+
+    .competence-item {
+      padding: 0.5rem;
+      margin-bottom: 0.5rem;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 8px;
+      border-left: 3px solid;
+      font-size: 0.9rem;
+    }
+
+    .competence-box.acquired .competence-item {
+      color: #a7f3d0;
+      border-left-color: #1de9b6;
+    }
+
+    .competence-box.not-acquired .competence-item {
+      color: #fca5a5;
+      border-left-color: #ff6b6b;
+    }
+
+    .score-display {
+      background: rgba(13, 27, 42, 0.9);
+      backdrop-filter: blur(15px);
+      border-radius: 25px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 3px solid transparent;
+      box-shadow: 0 8px 25px rgba(0, 229, 255, 0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    .score-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      background: rgba(0, 229, 255, 0.05);
+      border: 1px solid rgba(0, 229, 255, 0.2);
+      border-radius: 12px;
+    }
+
+    .score-item h3 {
+      color: #00e5ff;
+      font-size: 1.1rem;
+      margin: 0;
+    }
+
+    .score-item .score {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1de9b6;
+    }
+
+    .total-score {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(156, 39, 176, 0.2));
+      border: 2px solid #00e5ff;
+      padding: 1.5rem;
+      border-radius: 15px;
+      text-align: center;
+    }
+
+    .total-score h2 {
+      color: #00e5ff;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .total-score .score {
+      font-size: 3rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #00e5ff, #1de9b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .total-score .percent {
+      font-size: 1.2rem;
+      color: #1de9b6;
+      margin-top: 0.5rem;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-custom {
+      flex: 1;
+      min-width: 200px;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 15px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-export {
+      background: linear-gradient(135deg, #00e5ff, #1de9b6);
+      color: #0a1929;
+    }
+
+    .btn-export:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0, 229, 255, 0.5);
+    }
+
+    .btn-reset {
+      background: linear-gradient(135deg, #ff006e, #ff6b6b);
+      color: white;
+    }
+
+    .btn-reset:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(255, 0, 110, 0.5);
+    }
+
+    .comments-section {
+      background: rgba(13, 27, 42, 0.9);
+      backdrop-filter: blur(15px);
+      border-radius: 25px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 3px solid transparent;
+      box-shadow: 0 8px 25px rgba(0, 229, 255, 0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    .comments-section h2 {
+      color: #00e5ff;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .comments-section textarea {
+      width: 100%;
+      min-height: 150px;
+      padding: 1rem;
+      background: rgba(0, 229, 255, 0.05);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      border-radius: 12px;
+      color: #e0e0e0;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      resize: vertical;
+    }
+
+    .comments-section textarea:focus {
+      outline: none;
+      border-color: #00e5ff;
+      background: rgba(0, 229, 255, 0.1);
+    }
+
+    .form-control-custom {
+      background: rgba(0, 229, 255, 0.05);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      border-radius: 12px;
+      color: #e0e0e0;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+    }
+
+    .form-control-custom:focus {
+      outline: none;
+      border-color: #00e5ff;
+      background: rgba(0, 229, 255, 0.1);
+      color: #fff;
+    }
+
+    /* Bouton retour haut de page */
+    #backToTop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #00e5ff, #1de9b6);
+      color: #0a1929;
+      border: none;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(0, 229, 255, 0.5);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 9999;
+    }
+
+    #backToTop.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #backToTop:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 229, 255, 0.7);
+    }
+
+    @keyframes popIn {
+      from {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+      }
+      to {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes popOut {
+      from {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- En-tête -->
+    <div class="header">
+      <h1>🚦 Checklist d'évaluation - Projet Arduino</h1>
+      <p><strong>Système de feux de circulation</strong></p>
+      <p>Voitures et piétons avec bouton poussoir</p>
+      
+      <div class="info-box">
+        <div class="row">
+          <div class="col-md-4">
+            <strong>Candidat :</strong>
+            <input type="text" id="candidatName" class="form-control form-control-custom mt-2" placeholder="Nom et Prénom">
+          </div>
+          <div class="col-md-4">
+            <strong>Évaluateur :</strong>
+            <input type="text" id="evaluatorName" class="form-control form-control-custom mt-2" placeholder="Nom de l'évaluateur">
+          </div>
+          <div class="col-md-4">
+            <strong>Date :</strong>
+            <input type="date" id="evaluationDate" class="form-control form-control-custom mt-2">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tableau des scores -->
+    <div class="score-display">
+      <h2 style="color: #00e5ff; text-align: center; margin-bottom: 1.5rem;">
+        <i class="fas fa-chart-line"></i> Tableau de scores
+      </h2>
+      
+      <div class="score-item">
+        <h3><i class="fas fa-book"></i> Compréhension</h3>
+        <span class="score" id="score-comp">0/10</span>
+      </div>
+
+      <div class="score-item">
+        <h3><i class="fas fa-plug"></i> Câblage</h3>
+        <span class="score" id="score-cable">0/15</span>
+      </div>
+
+      <div class="score-item">
+        <h3><i class="fas fa-code"></i> Code Arduino</h3>
+        <span class="score" id="score-code">0/20</span>
+      </div>
+
+      <div class="score-item">
+        <h3><i class="fas fa-cogs"></i> Fonctionnalités</h3>
+        <span class="score" id="score-func">0/20</span>
+      </div>
+
+      <div class="score-item">
+        <h3><i class="fas fa-presentation"></i> Présentation</h3>
+        <span class="score" id="score-pres">0/15</span>
+      </div>
+
+      <div class="score-item">
+        <h3><i class="fas fa-file-alt"></i> Documentation</h3>
+        <span class="score" id="score-doc">0/10</span>
+      </div>
+
+      <div class="score-item">
+        <h3><i class="fas fa-star"></i> Bonus</h3>
+        <span class="score" id="score-bonus">0/10</span>
+      </div>
+
+      <div class="total-score">
+        <h2><i class="fas fa-trophy"></i> SCORE TOTAL</h2>
+        <div class="score" id="total-score">0/100</div>
+        <div class="percent" id="total-percent">0%</div>
+      </div>
+
+      <div class="action-buttons">
+        <button class="btn-custom btn-export" onclick="exportToPDF()">
+          <i class="fas fa-file-pdf"></i> Exporter en PDF
+        </button>
+        <button class="btn-custom btn-reset" onclick="resetEvaluation()">
+          <i class="fas fa-redo"></i> Réinitialiser
+        </button>
+      </div>
+    </div>
+
+    <!-- Section 1: Compréhension du Projet -->
+    <div class="evaluation-section">
+      <div class="section-title">
+        <i class="fas fa-book"></i>
+        <h2>1. Compréhension du Projet</h2>
+        <span class="badge bg-info">10 points</span>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="comp1" onchange="updateScores()">
+        <label for="comp1">Explique clairement l'objectif du projet (système de feux tricolore)</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="comp2" onchange="updateScores()">
+        <label for="comp2">Comprend le fonctionnement des feux de circulation réels</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="comp3" onchange="updateScores()">
+        <label for="comp3">Identifie les composants nécessaires (LEDs, résistances, bouton, Arduino)</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="comp4" onchange="updateScores()">
+        <label for="comp4">Explique le rôle du bouton poussoir dans le système</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="comp5" onchange="updateScores()">
+        <label for="comp5">Décrit le cycle complet du fonctionnement (feux voitures + feux piétons)</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="comp6" onchange="updateScores()">
+        <label for="comp6">Comprend la différence entre entrées (INPUT) et sorties (OUTPUT)</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="comp7" onchange="updateScores()">
+        <label for="comp7">Explique le concept de temporisation (delay)</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="comp8" onchange="updateScores()">
+        <label for="comp8">Identifie les transitions entre les différents états des feux</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="comp9" onchange="updateScores()">
+        <label for="comp9">Explique la logique de sécurité (ne jamais avoir vert des deux côtés)</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="comp10" onchange="updateScores()">
+        <label for="comp10">Démontre une vision globale du projet et de ses enjeux</label>
+      </div>
+    </div>
+
+    <!-- Section 2: Câblage et Montage -->
+    <div class="evaluation-section">
+      <div class="section-title">
+        <i class="fas fa-plug"></i>
+        <h2>2. Câblage et Montage Électronique</h2>
+        <span class="badge bg-warning">15 points</span>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="cable1" onchange="updateScores()">
+        <label for="cable1">Schéma de câblage clair et compréhensible (Tinkercad ou papier)</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="cable2" onchange="updateScores()">
+        <label for="cable2">Branchement correct des 6 LEDs (3 voitures + 3 piétons)</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="cable3" onchange="updateScores()">
+        <label for="cable3">Utilisation correcte des résistances pour protéger les LEDs</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="cable4" onchange="updateScores()">
+        <label for="cable4">Calcul ou choix approprié de la valeur des résistances (220Ω ou 330Ω)</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="cable5" onchange="updateScores()">
+        <label for="cable5">Branchement correct du bouton poussoir avec résistance pull-down</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="cable6" onchange="updateScores()">
+        <label for="cable6">Attribution logique des pins Arduino (organisation cohérente)</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="cable7" onchange="updateScores()">
+        <label for="cable7">Utilisation correcte du GND (masse commune)</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="cable8" onchange="updateScores()">
+        <label for="cable8">Respect de la polarité des LEDs (anode/cathode)</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="cable9" onchange="updateScores()">
+        <label for="cable9">Câblage propre et organisé (sur breadboard ou en réel)</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="cable10" onchange="updateScores()">
+        <label for="cable10">Explique le rôle de chaque composant dans le circuit</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="cable11" onchange="updateScores()">
+        <label for="cable11">Montage fonctionnel sans erreur de connexion</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="cable12" onchange="updateScores()">
+        <label for="cable12">Utilisation appropriée des couleurs de fils (convention)</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="cable13" onchange="updateScores()">
+        <label for="cable13">Teste le montage avant la démonstration finale</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="cable14" onchange="updateScores()">
+        <label for="cable14">Identifie et corrige les erreurs de câblage rapidement</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="cable15" onchange="updateScores()">
+        <label for="cable15">Démontre la compréhension des risques électriques et des précautions</label>
+      </div>
+    </div>
+
+    <!-- Section 3: Code Arduino -->
+    <div class="evaluation-section">
+      <div class="section-title">
+        <i class="fas fa-code"></i>
+        <h2>3. Programmation Arduino</h2>
+        <span class="badge bg-success">20 points</span>
+      </div>
+
+      <div class="criteria-group">
+        <h3>Structure et Syntaxe</h3>
+
+        <div class="check-item">
+          <input type="checkbox" id="code1" onchange="updateScores()">
+          <label for="code1">Utilisation correcte de void setup() pour l'initialisation</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="code2" onchange="updateScores()">
+          <label for="code2">Utilisation correcte de void loop() pour la boucle principale</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="code3" onchange="updateScores()">
+          <label for="code3">Déclaration appropriée des pins avec #define ou const int</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="code4" onchange="updateScores()">
+          <label for="code4">Configuration correcte des pinMode (INPUT pour bouton, OUTPUT pour LEDs)</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="code5" onchange="updateScores()">
+          <label for="code5">Syntaxe C/C++ correcte (points-virgules, accolades, etc.)</label>
+        </div>
+      </div>
+
+      <div class="criteria-group">
+        <h3>Logique et Fonctions</h3>
+
+        <div class="check-item">
+          <input type="checkbox" id="code6" onchange="updateScores()">
+          <label for="code6">Utilisation de digitalWrite() pour contrôler les LEDs</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="code7" onchange="updateScores()">
+          <label for="code7">Utilisation de digitalRead() pour lire l'état du bouton</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="code8" onchange="updateScores()">
+          <label for="code8">Utilisation de delay() pour les temporisations</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="code9" onchange="updateScores()">
+          <label for="code9">Implémentation de la détection d'appui sur le bouton</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="code10" onchange="updateScores()">
+          <label for="code10">Logique conditionnelle (if/else) correctement utilisée</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="code11" onchange="updateScores()">
+          <label for="code11">Utilisation de boucles (for ou while) pour les clignotements</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="code12" onchange="updateScores()">
+          <label for="code12">Code organisé et lisible (indentation, espacement)</label>
+        </div>
+      </div>
+
+      <div class="criteria-group">
+        <h3>Qualité du Code</h3>
+
+        <div class="check-item">
+          <input type="checkbox" id="code13" onchange="updateScores()">
+          <label for="code13">Commentaires pertinents expliquant les parties importantes</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="code14" onchange="updateScores()">
+          <label for="code14">Noms de variables explicites et compréhensibles</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="code15" onchange="updateScores()">
+          <label for="code15">Code optimisé sans répétitions inutiles</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="code16" onchange="updateScores()">
+          <label for="code16">Gestion appropriée des états du système</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="code17" onchange="updateScores()">
+          <label for="code17">Code testable et facilement modifiable</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="code18" onchange="updateScores()">
+          <label for="code18">Absence d'erreurs de compilation</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="code19" onchange="updateScores()">
+          <label for="code19">Code téléversé avec succès sur Arduino</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="code20" onchange="updateScores()">
+          <label for="code20">Explique clairement le fonctionnement du code ligne par ligne</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4: Fonctionnalités -->
+    <div class="evaluation-section">
+      <div class="section-title">
+        <i class="fas fa-cogs"></i>
+        <h2>4. Fonctionnalités du Système</h2>
+        <span class="badge bg-primary">20 points</span>
+      </div>
+
+      <div class="criteria-group">
+        <h3>Feux Voitures</h3>
+
+        <div class="check-item">
+          <input type="checkbox" id="func1" onchange="updateScores()">
+          <label for="func1">État initial : feu vert voitures allumé</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="func2" onchange="updateScores()">
+          <label for="func2">Transition correcte : vert → jaune clignotant → rouge</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="func3" onchange="updateScores()">
+          <label for="func3">Feu jaune clignote 4 fois comme spécifié</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="func4" onchange="updateScores()">
+          <label for="func4">Feu rouge maintenu pendant le passage piéton</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="func5" onchange="updateScores()">
+          <label for="func5">Retour au vert après le cycle piéton complet</label>
+        </div>
+      </div>
+
+      <div class="criteria-group">
+        <h3>Feux Piétons</h3>
+
+        <div class="check-item">
+          <input type="checkbox" id="func6" onchange="updateScores()">
+          <label for="func6">État initial : feu rouge piétons allumé</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="func7" onchange="updateScores()">
+          <label for="func7">Transition : rouge → jaune → vert après appui bouton</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="func8" onchange="updateScores()">
+          <label for="func8">Feu vert piétons maintenu pendant durée appropriée</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="func9" onchange="updateScores()">
+          <label for="func9">Feu vert piétons clignote 4 fois en fin de passage</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="func10" onchange="updateScores()">
+          <label for="func10">Transition : vert clignotant → jaune → rouge</label>
+        </div>
+      </div>
+
+      <div class="criteria-group">
+        <h3>Bouton et Interaction</h3>
+
+        <div class="check-item">
+          <input type="checkbox" id="func11" onchange="updateScores()">
+          <label for="func11">Le bouton déclenche correctement le cycle piéton</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="func12" onchange="updateScores()">
+          <label for="func12">Un seul appui suffit pour déclencher le cycle complet</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="func13" onchange="updateScores()">
+          <label for="func13">Le bouton est désactivé pendant le cycle (évite appuis multiples)</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="func14" onchange="updateScores()">
+          <label for="func14">Gestion du rebond du bouton (debouncing)</label>
+        </div>
+      </div>
+
+      <div class="criteria-group">
+        <h3>Sécurité et Cohérence</h3>
+
+        <div class="check-item">
+          <input type="checkbox" id="func15" onchange="updateScores()">
+          <label for="func15">Jamais de feu vert simultané voitures ET piétons</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="func16" onchange="updateScores()">
+          <label for="func16">Les temporisations sont réalistes et cohérentes</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="func17" onchange="updateScores()">
+          <label for="func17">Toutes les LEDs fonctionnent correctement</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="func18" onchange="updateScores()">
+          <label for="func18">Le système revient à l'état initial après chaque cycle</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="func19" onchange="updateScores()">
+          <label for="func19">Démonstration fluide sans blocage ni erreur</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" id="func20" onchange="updateScores()">
+          <label for="func20">Le système fonctionne en continu de manière stable</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 5: Présentation Orale -->
+    <div class="evaluation-section">
+      <div class="section-title">
+        <i class="fas fa-presentation"></i>
+        <h2>5. Présentation Orale et Communication</h2>
+        <span class="badge bg-danger">15 points</span>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="pres1" onchange="updateScores()">
+        <label for="pres1">Introduction claire et structurée du projet</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="pres2" onchange="updateScores()">
+        <label for="pres2">Expression orale fluide et compréhensible</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="pres3" onchange="updateScores()">
+        <label for="pres3">Utilisation d'un vocabulaire technique approprié</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="pres4" onchange="updateScores()">
+        <label for="pres4">Explications pédagogiques adaptées au public</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="pres5" onchange="updateScores()">
+        <label for="pres5">Démonstration en direct du montage fonctionnel</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="pres6" onchange="updateScores()">
+        <label for="pres6">Présentation du code avec explications pertinentes</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="pres7" onchange="updateScores()">
+        <label for="pres7">Gestion efficace du temps de présentation</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="pres8" onchange="updateScores()">
+        <label for="pres8">Supports visuels clairs (schémas, diapositives, vidéo)</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="pres9" onchange="updateScores()">
+        <label for="pres9">Réponses pertinentes aux questions posées</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="pres10" onchange="updateScores()">
+        <label for="pres10">Démontre une maîtrise du sujet et de la technologie</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="pres11" onchange="updateScores()">
+        <label for="pres11">Explique les difficultés rencontrées et solutions trouvées</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="pres12" onchange="updateScores()">
+        <label for="pres12">Présente les perspectives d'amélioration du projet</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="pres13" onchange="updateScores()">
+        <label for="pres13">Attitude professionnelle et enthousiaste</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="pres14" onchange="updateScores()">
+        <label for="pres14">Contact visuel avec l'auditoire</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="pres15" onchange="updateScores()">
+        <label for="pres15">Conclusion synthétique et ouverture sur d'autres projets</label>
+      </div>
+    </div>
+
+    <!-- Section 6: Documentation -->
+    <div class="evaluation-section">
+      <div class="section-title">
+        <i class="fas fa-file-alt"></i>
+        <h2>6. Documentation du Projet</h2>
+        <span class="badge bg-secondary">10 points</span>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="doc1" onchange="updateScores()">
+        <label for="doc1">Document écrit ou diaporama de présentation fourni</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="doc2" onchange="updateScores()">
+        <label for="doc2">Schéma de câblage détaillé et légendé</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="doc3" onchange="updateScores()">
+        <label for="doc3">Liste des composants avec références et quantités</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="doc4" onchange="updateScores()">
+        <label for="doc4">Code source complet et bien commenté</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="doc5" onchange="updateScores()">
+        <label for="doc5">Explications du fonctionnement général du système</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="doc6" onchange="updateScores()">
+        <label for="doc6">Description des étapes de réalisation du projet</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="doc7" onchange="updateScores()">
+        <label for="doc7">Photos ou captures d'écran du montage (Tinkercad et/ou réel)</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="doc8" onchange="updateScores()">
+        <label for="doc8">Documentation des tests effectués et résultats</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="doc9" onchange="updateScores()">
+        <label for="doc9">Présentation claire et soignée de la documentation</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="doc10" onchange="updateScores()">
+        <label for="doc10">Sources et références utilisées (tutoriels, sites web)</label>
+      </div>
+    </div>
+
+    <!-- Section 7: Bonus -->
+    <div class="evaluation-section">
+      <div class="section-title">
+        <i class="fas fa-star"></i>
+        <h2>7. Bonus et Points d'Excellence</h2>
+        <span class="badge bg-warning">10 points</span>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="bonus1" onchange="updateScores()">
+        <label for="bonus1">Créativité dans la présentation ou l'aménagement du projet</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="bonus2" onchange="updateScores()">
+        <label for="bonus2">Ajout de fonctionnalités supplémentaires (buzzer, LCD, etc.)</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="bonus3" onchange="updateScores()">
+        <label for="bonus3">Utilisation de techniques avancées (interruptions, millis())</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="bonus4" onchange="updateScores()">
+        <label for="bonus4">Réalisation d'un boîtier ou support physique pour le projet</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="bonus5" onchange="updateScores()">
+        <label for="bonus5">Simulation réussie sur Tinkercad avant montage réel</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="bonus6" onchange="updateScores()">
+        <label for="bonus6">Code optimisé avec fonctions personnalisées</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="bonus7" onchange="updateScores()">
+        <label for="bonus7">Réalisation d'une vidéo démonstrative du projet</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="bonus8" onchange="updateScores()">
+        <label for="bonus8">Partage du projet en ligne (GitHub, Tinkercad public)</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="bonus9" onchange="updateScores()">
+        <label for="bonus9">Autonomie exceptionnelle dans la résolution de problèmes</label>
+      </div>
+
+      <div class="check-item">
+        <input type="checkbox" id="bonus10" onchange="updateScores()">
+        <label for="bonus10">Démontre une passion et un engagement remarquables</label>
+      </div>
+    </div>
+
+    <!-- Section Récapitulatif des Compétences -->
+    <div class="competences-summary">
+      <h2 style="color: #00e5ff; text-align: center; margin-bottom: 1.5rem;">
+        <i class="fas fa-clipboard-check"></i> Récapitulatif des Compétences
+      </h2>
+      
+      <div class="competences-list">
+        <div class="competence-box acquired" id="acquired-box">
+          <h3><i class="fas fa-check-circle"></i> Compétences Acquises</h3>
+          <div id="acquired-list">
+            <p style="color: #a7f3d0; font-style: italic;">Cochez des critères pour voir les compétences acquises...</p>
+          </div>
+        </div>
+
+        <div class="competence-box not-acquired" id="not-acquired-box">
+          <h3><i class="fas fa-times-circle"></i> Compétences à Améliorer</h3>
+          <div id="not-acquired-list">
+            <p style="color: #fca5a5; font-style: italic;">Les compétences non cochées apparaîtront ici...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Commentaires -->
+    <div class="comments-section">
+      <h2><i class="fas fa-comments"></i> Commentaires et Observations</h2>
+      <textarea id="evaluationComments" placeholder="Ajoutez vos commentaires, observations, recommandations ou remarques générales sur la prestation du candidat..."></textarea>
+    </div>
+  </div>
+
+  <script>
+    // Initialiser la date du jour
+    document.addEventListener('DOMContentLoaded', function() {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('evaluationDate').value = today;
+      updateScores();
+    });
+
+    // Fonction pour mettre à jour tous les scores
+    function updateScores() {
+      const sections = {
+        comp: { max: 10, prefix: 'comp' },
+        cable: { max: 15, prefix: 'cable' },
+        code: { max: 20, prefix: 'code' },
+        func: { max: 20, prefix: 'func' },
+        pres: { max: 15, prefix: 'pres' },
+        doc: { max: 10, prefix: 'doc' },
+        bonus: { max: 10, prefix: 'bonus' }
+      };
+
+      let totalScore = 0;
+
+      // Calculer le score de chaque section
+      Object.keys(sections).forEach(key => {
+        const section = sections[key];
+        let score = 0;
+        
+        for (let i = 1; i <= section.max; i++) {
+          const checkbox = document.getElementById(`${section.prefix}${i}`);
+          if (checkbox && checkbox.checked) {
+            score++;
+            // Ajouter la classe checked au parent
+            checkbox.closest('.check-item').classList.add('checked');
+          } else if (checkbox) {
+            checkbox.closest('.check-item').classList.remove('checked');
+          }
+        }
+
+        totalScore += score;
+        document.getElementById(`score-${key}`).textContent = `${score}/${section.max}`;
+      });
+
+      // Mettre à jour le score total
+      document.getElementById('total-score').textContent = `${totalScore}/100`;
+      const percent = Math.round((totalScore / 100) * 100);
+      document.getElementById('total-percent').textContent = `${percent}%`;
+
+      // Mettre à jour les listes de compétences
+      updateCompetencesList();
+    }
+
+    // Fonction pour mettre à jour les listes de compétences acquises et non acquises
+    function updateCompetencesList() {
+      const sections = {
+        comp: { max: 10, prefix: 'comp', name: 'Compréhension' },
+        cable: { max: 15, prefix: 'cable', name: 'Câblage' },
+        code: { max: 20, prefix: 'code', name: 'Code Arduino' },
+        func: { max: 20, prefix: 'func', name: 'Fonctionnalités' },
+        pres: { max: 15, prefix: 'pres', name: 'Présentation' },
+        doc: { max: 10, prefix: 'doc', name: 'Documentation' },
+        bonus: { max: 10, prefix: 'bonus', name: 'Bonus' }
+      };
+
+      let acquiredHTML = '';
+      let notAcquiredHTML = '';
+
+      Object.keys(sections).forEach(key => {
+        const section = sections[key];
+        
+        for (let i = 1; i <= section.max; i++) {
+          const checkbox = document.getElementById(`${section.prefix}${i}`);
+          if (checkbox) {
+            const label = checkbox.nextElementSibling.textContent;
+            const itemHTML = `<div class="competence-item">${section.name}: ${label}</div>`;
+            
+            if (checkbox.checked) {
+              acquiredHTML += itemHTML;
+            } else {
+              notAcquiredHTML += itemHTML;
+            }
+          }
+        }
+      });
+
+      // Mettre à jour les listes
+      const acquiredList = document.getElementById('acquired-list');
+      const notAcquiredList = document.getElementById('not-acquired-list');
+
+      if (acquiredHTML) {
+        acquiredList.innerHTML = acquiredHTML;
+      } else {
+        acquiredList.innerHTML = '<p style="color: #a7f3d0; font-style: italic;">Cochez des critères pour voir les compétences acquises...</p>';
+      }
+
+      if (notAcquiredHTML) {
+        notAcquiredList.innerHTML = notAcquiredHTML;
+      } else {
+        notAcquiredList.innerHTML = '<p style="color: #a7f3d0; font-style: italic;">🎉 Toutes les compétences sont acquises !</p>';
+      }
+    }
+
+    // Fonction pour réinitialiser l'évaluation
+    function resetEvaluation() {
+      if (confirm('Êtes-vous sûr de vouloir réinitialiser toute l\'évaluation ? Cette action est irréversible.')) {
+        // Décocher toutes les cases
+        document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+          cb.checked = false;
+        });
+
+        // Vider les champs
+        document.getElementById('candidatName').value = '';
+        document.getElementById('evaluatorName').value = '';
+        document.getElementById('evaluationComments').value = '';
+        
+        // Réinitialiser la date
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('evaluationDate').value = today;
+
+        // Mettre à jour les scores
+        updateScores();
+
+        // Animation de confirmation
+        const alertDiv = document.createElement('div');
+        alertDiv.style.cssText = `
+          position: fixed;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          background: linear-gradient(135deg, #00e5ff, #1de9b6);
+          color: #0a1929;
+          padding: 2rem 3rem;
+          border-radius: 20px;
+          font-size: 1.2rem;
+          font-weight: 700;
+          box-shadow: 0 10px 40px rgba(0, 229, 255, 0.6);
+          z-index: 99999;
+          animation: popIn 0.3s ease;
+        `;
+        alertDiv.innerHTML = '✓ Évaluation réinitialisée !';
+        document.body.appendChild(alertDiv);
+        
+        setTimeout(() => {
+          alertDiv.style.animation = 'popOut 0.3s ease';
+          setTimeout(() => alertDiv.remove(), 300);
+        }, 2000);
+      }
+    }
+
+    // Fonction pour obtenir le nom de la section
+    function getSectionName(prefix) {
+      const names = {
+        comp: 'Compréhension',
+        cable: 'Câblage',
+        code: 'Code Arduino',
+        func: 'Fonctionnalités',
+        pres: 'Présentation',
+        doc: 'Documentation',
+        bonus: 'Bonus'
+      };
+      return names[prefix] || prefix;
+    }
+
+    // Fonction pour exporter en PDF
+    function exportToPDF() {
+      const { jsPDF } = window.jspdf;
+      // Création du document PDF avec marges contrôlées pour éviter tout débordement
+const doc = new jsPDF({
+  orientation: "portrait",
+  unit: "mm",
+  format: "a4"
+});
+
+      
+      const candidatName = document.getElementById('candidatName').value || '_____________________';
+      const evaluatorName = document.getElementById('evaluatorName').value || '_____________________';
+      const evaluationDate = document.getElementById('evaluationDate').value || '_____________________';
+      const comments = document.getElementById('evaluationComments').value || '';
+
+      // Calculer les scores
+      const sections = {
+        comp: { max: 10, prefix: 'comp' },
+        cable: { max: 15, prefix: 'cable' },
+        code: { max: 20, prefix: 'code' },
+        func: { max: 20, prefix: 'func' },
+        pres: { max: 15, prefix: 'pres' },
+        doc: { max: 10, prefix: 'doc' },
+        bonus: { max: 10, prefix: 'bonus' }
+      };
+
+      const scores = { comp: 0, cable: 0, code: 0, func: 0, pres: 0, doc: 0, bonus: 0, total: 0 };
+
+      Object.keys(sections).forEach(key => {
+        const section = sections[key];
+        for (let i = 1; i <= section.max; i++) {
+          const checkbox = document.getElementById(`${section.prefix}${i}`);
+          if (checkbox && checkbox.checked) {
+            scores[key]++;
+          }
+        }
+        scores.total += scores[key];
+      });
+
+      // Configuration
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const leftMargin = 15;
+      const rightMargin = 15;
+      const contentWidth = pageWidth - leftMargin - rightMargin;
+      let yPos = 20;
+
+      // En-tête
+      // ======== EN-TÊTE PDF ========
+doc.setFillColor(0, 229, 255);
+doc.rect(0, 0, pageWidth, 40, 'F');
+
+// Titre principal centré
+doc.setTextColor(10, 25, 41);
+doc.setFontSize(22);
+doc.setFont('helvetica', 'bold');
+doc.text('ÉVALUATION PROJET ARDUINO UNO', pageWidth / 2, 17, { align: 'center' });
+
+// Sous-titres
+doc.setFontSize(13);
+doc.setFont('helvetica', 'normal');
+doc.text('Système de feux de circulation', pageWidth / 2, 26, { align: 'center' });
+doc.text('Voitures et piétons avec bouton poussoir', pageWidth / 2, 33, { align: 'center' });
+
+
+      yPos = 50;
+
+      // Informations
+      doc.setTextColor(0, 0, 0);
+      doc.setFontSize(11);
+      doc.setFont('helvetica', 'normal');
+      doc.text(`Candidat : ${candidatName}`, leftMargin, yPos);
+      yPos += 7;
+      doc.text(`Évaluateur : ${evaluatorName}`, leftMargin, yPos);
+      yPos += 7;
+      doc.text(`Date : ${evaluationDate}`, leftMargin, yPos);
+      yPos += 15;
+
+      // Tableau des scores
+      doc.setFillColor(0, 229, 255);
+      doc.rect(leftMargin, yPos, contentWidth, 8, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(14);
+      doc.setFont('helvetica', 'bold');
+      doc.text('SCORES PAR SECTION', leftMargin + 3, yPos + 5.5);
+      yPos += 12;
+
+      const scoreData = [
+  ['Compréhension', `${scores.comp}/10`],
+  ['Câblage', `${scores.cable}/15`],
+  ['Code Arduino', `${scores.code}/20`],
+  ['Fonctionnalités', `${scores.func}/20`],
+  ['Présentation', `${scores.pres}/15`],
+  ['Documentation', `${scores.doc}/10`],
+  ['Bonus', `${scores.bonus}/10`]
+];
+
+
+      doc.autoTable({
+        startY: yPos,
+        head: [['Section', 'Score']],
+        body: scoreData,
+        theme: 'grid',
+        styles: {
+          fontSize: 11,
+          cellPadding: 5
+        },
+        headStyles: {
+          fillColor: [0, 229, 255],
+          textColor: [10, 25, 41],
+          fontStyle: 'bold'
+        },
+        alternateRowStyles: {
+          fillColor: [240, 248, 255]
+        },
+        columnStyles: {
+          0: { cellWidth: contentWidth * 0.7 },
+          1: { cellWidth: contentWidth * 0.3, halign: 'center', fontStyle: 'bold' }
+        }
+      });
+
+      yPos = doc.lastAutoTable.finalY + 15;
+
+      // Score total
+      doc.setFillColor(29, 233, 182);
+      doc.rect(leftMargin, yPos, contentWidth, 20, 'F');
+      doc.setTextColor(0, 0, 0);
+      doc.setFontSize(16);
+      doc.setFont('helvetica', 'bold');
+      const totalPercent = Math.round((scores.total / 100) * 100);
+      doc.text(`SCORE TOTAL: ${scores.total}/100 (${totalPercent}%)`, pageWidth / 2, yPos + 12, { align: 'center' });
+
+      yPos += 30;
+      
+      // === Affichage du résultat global textuel ===
+      let evaluationText = "";
+      if (totalPercent >= 90) {
+        evaluationText = "Excellent - Maîtrise complète";
+      } else if (totalPercent >= 70) {
+        evaluationText = "Bien - Compétences validées";
+      } else if (totalPercent >= 50) {
+        evaluationText = "Insuffisant - À retravailler";
+      } else {
+        evaluationText = "Non acquis - Reprise nécessaire";
+      }
+
+      // Encadré d’évaluation globale
+      doc.setFillColor(240, 240, 240);
+      doc.roundedRect(leftMargin, yPos, contentWidth, 20, 3, 3, "F");
+      doc.setTextColor(0, 0, 0);
+      doc.setFontSize(13);
+      doc.setFont("helvetica", "bold");
+      doc.text("Échelle d’évaluation :", leftMargin + 3, yPos + 7);
+      doc.setFontSize(12);
+      doc.text(evaluationText, leftMargin + 3, yPos + 15);
+      yPos += 25;
+
+      // Nouvelle page pour les compétences
+      doc.addPage();
+      yPos = 20;
+
+      // Compétences Acquises
+      doc.setTextColor(29, 233, 182);
+      doc.setFontSize(16);
+      doc.setFont('helvetica', 'bold');
+      doc.text('COMPÉTENCES ACQUISES', leftMargin, yPos);
+      yPos += 10;
+
+      const acquiredCompetences = [];
+      Object.keys(sections).forEach(key => {
+        const section = sections[key];
+        for (let i = 1; i <= section.max; i++) {
+          const checkbox = document.getElementById(`${section.prefix}${i}`);
+          if (checkbox && checkbox.checked) {
+            const label = checkbox.nextElementSibling.textContent;
+            acquiredCompetences.push(`${getSectionName(section.prefix)}: ${label}`);
+          }
+        }
+      });
+
+      if (acquiredCompetences.length > 0) {
+        doc.setFontSize(10);
+        doc.setTextColor(0, 150, 0);
+        doc.setFont('helvetica', 'normal');
+        
+        acquiredCompetences.forEach((comp) => {
+          if (yPos > 270) {
+            doc.addPage();
+            yPos = 20;
+          }
+          
+          doc.text('✓', leftMargin + 2, yPos);
+          const lines = doc.splitTextToSize(comp, contentWidth - 10);
+          doc.text(lines, leftMargin + 8, yPos);
+          yPos += (lines.length * 5) + 3;
+        });
+      } else {
+        doc.setFontSize(10);
+        doc.setTextColor(150, 150, 150);
+        doc.text('Aucune compétence acquise', leftMargin, yPos);
+        yPos += 8;
+      }
+
+      yPos += 10;
+
+      // Compétences Non Acquises
+      if (yPos > 220) {
+        doc.addPage();
+        yPos = 20;
+      }
+
+      doc.setTextColor(255, 107, 107);
+      doc.setFontSize(16);
+      doc.setFont('helvetica', 'bold');
+      doc.text('COMPÉTENCES À AMÉLIORER', leftMargin, yPos);
+      yPos += 10;
+
+      const notAcquiredCompetences = [];
+      Object.keys(sections).forEach(key => {
+        const section = sections[key];
+        for (let i = 1; i <= section.max; i++) {
+          const checkbox = document.getElementById(`${section.prefix}${i}`);
+          if (checkbox && !checkbox.checked) {
+            const label = checkbox.nextElementSibling.textContent;
+            notAcquiredCompetences.push(`${getSectionName(section.prefix)}: ${label}`);
+          }
+        }
+      });
+
+      if (notAcquiredCompetences.length > 0) {
+        doc.setFontSize(10);
+        doc.setTextColor(200, 0, 0);
+        doc.setFont('helvetica', 'normal');
+        
+        notAcquiredCompetences.forEach((comp) => {
+          if (yPos > 270) {
+            doc.addPage();
+            yPos = 20;
+          }
+          
+          doc.text('✗', leftMargin + 2, yPos);
+          const lines = doc.splitTextToSize(comp, contentWidth - 10);
+          doc.text(lines, leftMargin + 8, yPos);
+          yPos += (lines.length * 5) + 3;
+        });
+      } else {
+        doc.setFontSize(10);
+        doc.setTextColor(150, 150, 150);
+        doc.text('🎉 Toutes les compétences sont acquises !', leftMargin, yPos);
+        yPos += 8;
+      }
+
+      // Commentaires
+      if (comments.trim()) {
+        if (yPos > 220) {
+          doc.addPage();
+          yPos = 20;
+        }
+
+        doc.setFillColor(255, 248, 220);
+        doc.rect(leftMargin, yPos, contentWidth, 8, 'F');
+        doc.setTextColor(200, 100, 0);
+        doc.setFontSize(12);
+        doc.setFont('helvetica', 'bold');
+        doc.text('COMMENTAIRES ET OBSERVATIONS', leftMargin + 3, yPos + 5.5);
+        yPos += 12;
+
+        doc.setTextColor(50, 50, 50);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+        const commentLines = doc.splitTextToSize(comments, contentWidth - 4);
+        
+        commentLines.forEach(line => {
+          if (yPos > 275) {
+            doc.addPage();
+            yPos = 20;
+          }
+          doc.text(line, leftMargin + 2, yPos);
+          yPos += 5;
+        });
+      }
+
+            // === Commentaire automatique sur les résultats obtenus ===
+      if (yPos > 250) {
+        doc.addPage();
+        yPos = 20;
+      }
+
+      // Détermination du message selon le pourcentage global
+      let resultatCommentaire = "";
+      if (totalPercent >= 90) {
+        resultatCommentaire = "Le candidat a démontré une maîtrise complète du projet Arduino, alliant rigueur technique, compréhension approfondie et excellente présentation. Félicitations pour ce travail remarquable !";
+      } else if (totalPercent >= 70) {
+        resultatCommentaire = "Le candidat a validé la majorité des compétences attendues et a présenté un projet solide et bien compris. Quelques points d'amélioration mineurs pourraient renforcer encore la maîtrise globale.";
+      } else if (totalPercent >= 50) {
+        resultatCommentaire = "Les bases du projet sont acquises mais nécessitent encore un travail de consolidation, notamment sur certains aspects techniques et de présentation. Un accompagnement complémentaire est recommandé.";
+      } else {
+        resultatCommentaire = "Les compétences attendues n’ont pas été atteintes. Un travail approfondi sur la compréhension du projet, la programmation et la mise en œuvre pratique est nécessaire avant validation.";
+      }
+
+      // Titre du commentaire final
+      doc.setFillColor(220, 240, 255);
+      doc.rect(leftMargin, yPos, contentWidth, 8, 'F');
+      doc.setTextColor(0, 70, 130);
+      doc.setFontSize(12);
+      doc.setFont("helvetica", "bold");
+      doc.text("COMMENTAIRE SUR LES RÉSULTATS OBTENUS", leftMargin + 3, yPos + 5.5);
+      yPos += 12;
+
+      // Texte du commentaire final
+      doc.setTextColor(40, 40, 40);
+      doc.setFontSize(11);
+      doc.setFont("helvetica", "normal");
+      const resultatLines = doc.splitTextToSize(resultatCommentaire, contentWidth - 4);
+      resultatLines.forEach(line => {
+        if (yPos > 275) {
+          doc.addPage();
+          yPos = 20;
+        }
+        doc.text(line, leftMargin + 2, yPos);
+        yPos += 6;
+      });
+
+      yPos += 10;
+
+
+      // Pieds de page
+      const pageCount = doc.internal.getNumberOfPages();
+      for (let i = 1; i <= pageCount; i++) {
+        doc.setPage(i);
+        doc.setFontSize(8);
+        doc.setTextColor(150, 150, 150);
+        doc.text(`Page ${i} sur ${pageCount}`, pageWidth / 2, 290, { align: 'center' });
+        doc.text('Évaluation projet Arduino - Feux tricolore', pageWidth / 2, 285, { align: 'center' });
+      }
+
+      const timestamp = new Date().toISOString().slice(0, 19).replace(/:/g, '-');
+      const candidat = candidatName.replace(/\s+/g, '_').replace(/_+/g, '_');
+      const filename = candidat !== '_____________________' 
+        ? `Evaluation_Arduino_${candidat}_${timestamp}.pdf`
+        : `Evaluation_Arduino_FeuTricolore_${timestamp}.pdf`;
+      
+      doc.save(filename);
+
+      // Animation de confirmation
+      const alertDiv = document.createElement('div');
+      alertDiv.style.cssText = `
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: linear-gradient(135deg, #ff6f00, #ffd600);
+        color: #000;
+        padding: 2rem 3rem;
+        border-radius: 20px;
+        font-size: 1.2rem;
+        font-weight: 700;
+        box-shadow: 0 10px 40px rgba(255, 214, 0, 0.6);
+        z-index: 99999;
+        animation: popIn 0.3s ease;
+      `;
+      alertDiv.innerHTML = '📄 PDF téléchargé avec succès !';
+      document.body.appendChild(alertDiv);
+      
+      setTimeout(() => {
+        alertDiv.style.animation = 'popOut 0.3s ease';
+        setTimeout(() => alertDiv.remove(), 300);
+      }, 2000);
+    }
+
+    // Bouton retour haut de page
+    document.addEventListener("DOMContentLoaded", function () {
+      const backToTopBtn = document.getElementById("backToTop");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 300) {
+          backToTopBtn.classList.add("show");
+        } else {
+          backToTopBtn.classList.remove("show");
+        }
+      });
+
+      backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+    });
+  </script>
+
+  <!-- Bouton retour haut de page -->
+  <button id="backToTop" title="Retour en haut">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+</body>
+</html>
